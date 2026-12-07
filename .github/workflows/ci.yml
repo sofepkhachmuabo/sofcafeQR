@@ -1,0 +1,59 @@
+name: capheQR CI Pipeline (Y5)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      test_scope:
+        description: "Phạm vi kiểm thử cần chạy"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - smoke
+
+jobs:
+  build-and-test:
+    name: Build WAR & Automated Tests (${{ inputs.test_scope || 'all' }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 (Temurin) with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run Smoke Test Suite (-Dgroups=smoke)
+        run: mvn -B test -Dgroups=smoke
+
+      - name: Preserve Smoke ExtentReport snapshot
+        if: always() && inputs.test_scope != 'smoke'
+        run: |
+          if [ -f test-output/ExtentReport.html ]; then
+            cp test-output/ExtentReport.html test-output/ExtentReport-smoke.html
+          fi
+
+      - name: Run Full Test Suite & Package WAR
+        if: inputs.test_scope != 'smoke'
+        run: mvn -B clean package
+
+      - name: Upload ExtentReport & Surefire Reports to Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capheqr-test-reports-${{ github.run_number }}
+          path: |
+            test-output/ExtentReport.html
+            test-output/ExtentReport-smoke.html
+            target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14

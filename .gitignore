@@ -1,0 +1,70 @@
+# === Antigravity Secret & Data Leak Prevention ===
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+src/main/resources/db.local.properties
+*.local.properties
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# Databases, exports, backups & dumps (NEVER push real/seed SQL or data files)
+*.csv
+*.xlsx
+*.xls
+*.sql
+*.dump
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl
+
+# Logs, temps, uploads & generated test/build outputs
+*.log
+logs/
+temp/
+tmp/
+backups/
+uploads/
+public/uploads/
+storage/
+media/
+user_data/
+exports/
+
+# === Maven / Java / Servlet / WAR ===
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# === TestNG / ExtentReports / Selenium ===
+test-output/
+screenshots/
+*.png
+!src/main/webapp/images/**/*.png
+!src/main/webapp/assets/**/*.png
+
+# === IDE, Local Scripts & OS ===
+.settings/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+run-tomcat.bat
+stop-tomcat.bat
+.antigravity/
+.agents/
+AGENTS.md

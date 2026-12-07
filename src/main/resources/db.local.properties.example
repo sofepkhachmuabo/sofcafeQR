@@ -1,0 +1,4 @@
+# Copy file nay thanh db.local.properties va dien thong tin DB cuc bo (khong commit file that)
+db.url=jdbc:postgresql://localhost:5432/capheqr
+db.user=postgres
+db.password=CHANGE_ME

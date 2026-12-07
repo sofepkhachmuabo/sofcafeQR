@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="CapheQR_Y4_Selenium_UI_Suite" verbose="1">
+    <listeners>
+        <listener class-name="ui.utils.ExtentTestListener"/>
+    </listeners>
+    <test name="Auth_Registration_And_Drink_CRUD">
+        <classes>
+            <class name="ui.tests.AuthAndRegistrationUiTest"/>
+            <class name="ui.tests.DrinkCrudUiTest"/>
+        </classes>
+    </test>
+</suite>
