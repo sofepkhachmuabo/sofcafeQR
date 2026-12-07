@@ -6,6 +6,7 @@ Hệ thống quản lý & đặt món tại bàn qua mã QR dành cho quán cà 
 - **Y3 - Unit & Controller Tests (JUnit 5 + Mockito 5)**: `src/test/java/filter/`, `src/test/java/controller/`, `src/test/java/utils/`.
 - **Y4 - UI Automation (Selenium 4 + TestNG 7 + POM + ExtentReports 5)**: `src/test/java/ui/`.
 - **Y5 - GitHub Actions CI/CD**: `.github/workflows/ci.yml` tự động build WAR, chạy nhóm `smoke`, chạy toàn bộ JUnit 5 suite và upload báo cáo `test-output/ExtentReport.html` + `target/surefire-reports/` lên Actions Artifacts.
+- **Y6 - Hồ sơ minh chứng sử dụng AI**: [docs/Y6_MinhChung_SuDung_AI_CapheQR.md](docs/Y6_MinhChung_SuDung_AI_CapheQR.md) tổng hợp 5 giai đoạn sử dụng AI (RAG Test Plan/Test Case, POM vs Code cuối, Log lỗi & Debug, YAML CI/CD, Review & Cải tiến).
 
 ## Cấu hình Database cục bộ (Bảo mật)
 1. Copy `src/main/resources/db.local.properties.example` thành `src/main/resources/db.local.properties` (file này đã được `.gitignore` chặn tuyệt đối).
